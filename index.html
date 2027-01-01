@@ -6,7 +6,7 @@
   <meta name="description" content="NAV Education by Amit provides Class 12 study notes, MCQs, quizzes, and easy explanations for Biology, Chemistry, Physics, and English. Perfect for board exams and NEET preparation.">
   <meta name="keywords" content="NAV Education, Study Notes, Class 12, NEET, Biology Notes, Chemistry Notes, Physics Notes, MCQ, Quiz, Amit Education, NAV Study">
   <meta name="author" content="Amit">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="NAV Education – Free Study Notes & MCQs">
   <meta property="og:description" content="Class 12 notes, quizzes, and MCQs for smart learning. Created by Amit.">
@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://yourwebsite.com/logo.png">
   <link rel="canonical" href="https://amit21686.github.io/NAV_Education/">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#4f46e5">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -23,19 +23,30 @@
       darkMode: 'class',
       theme: {
         extend: {
-          colors: { primary: {
-            50:'#f0f4ff',100:'#e0e7ff',200:'#c7d2fe',300:'#a5b4fc',400:'#818cf8',
-            500:'#6366f1',600:'#4f46e5',700:'#4338ca',800:'#3730a3',900:'#312e81'
-          }},
+          colors: {
+            primary: {
+              50: '#f0f4ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8',
+              500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            'nav-top': '0 -8px 28px -10px rgba(15, 23, 42, 0.12)',
+            'card-soft': '0 4px 20px -6px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04)',
+            'card-elevated': '0 16px 40px -12px rgba(79, 70, 229, 0.24)'
+          },
           animation: {
-            'fade-in':'fadeIn 0.5s ease-in-out',
-            'slide-up':'slideUp 0.3s ease-out',
-            'bounce-subtle':'bounceSubtle 2s infinite'
+            'fade-in': 'fadeIn 0.35s ease-out',
+            'slide-up': 'slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1)',
+            'bounce-subtle': 'bounceSubtle 2.4s ease-in-out infinite'
           },
           keyframes: {
-            fadeIn:{'0%':{opacity:'0'},'100%':{opacity:'1'}},
-            slideUp:{'0%':{transform:'translateY(20px)',opacity:'0'},'100%':{transform:'translateY(0)',opacity:'1'}},
-            bounceSubtle:{'0%, 100%':{transform:'translateY(0)'},'50%':{transform:'translateY(-5px)'}}
+            fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+            slideUp: { '0%': { transform: 'translateY(16px) scale(0.98)', opacity: '0' }, '100%': { transform: 'translateY(0) scale(1)', opacity: '1' } },
+            bounceSubtle: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-4px)' } }
           }
         }
       }
@@ -45,112 +56,490 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
   <link rel="stylesheet" href="styles.css">
 
-  <!-- Asia Map button styles -->
+  <!-- Refined Layout, Navigation, Modal & Map Card Styles -->
   <style>
-    .asia-map-wrapper{width:100%;max-width:680px;margin:18px auto;padding:0 2px}
-    .asia-map-button{position:relative;display:flex;align-items:center;gap:15px;width:100%;min-height:108px;padding:17px;overflow:hidden;color:#fff;text-decoration:none;background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.17),transparent 40%),linear-gradient(120deg,#3730a3 0%,#4f46e5 48%,#7c3aed 100%);border:1px solid rgba(255,255,255,.16);border-radius:20px;box-shadow:0 8px 24px rgba(79,70,229,.18),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .22s ease,box-shadow .22s ease;-webkit-tap-highlight-color:transparent}
-    .asia-map-button::before{content:"";position:absolute;top:-50px;right:55px;width:140px;height:140px;background:rgba(255,255,255,.05);border-radius:50%;pointer-events:none}
-    .asia-map-button:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(79,70,229,.26)}
-    .asia-map-button:active{transform:scale(.985)}
-    .asia-map-button:focus-visible{outline:3px solid #a5b4fc;outline-offset:4px}
-    .asia-map-icon{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;flex-shrink:0;width:68px;height:68px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.19);border-radius:17px}
-    .asia-map-icon img{display:block;width:57px;height:57px;object-fit:contain}
-    .asia-map-icon .europe-map-symbol{display:block;width:57px;height:57px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}
-    .asia-map-text{position:relative;z-index:1;flex:1;min-width:0}
-    .asia-map-eyebrow{display:block;margin-bottom:5px;color:#ddd6fe;font-size:9px;font-weight:700;letter-spacing:1.5px;line-height:1.4}
-    .asia-map-text h3{margin:0;color:#fff;font-family:Inter,sans-serif;font-size:17px;font-weight:700;line-height:1.4;letter-spacing:-.3px}
-    .asia-map-text p{margin:5px 0 0;color:#e0e7ff;font-family:Inter,sans-serif;font-size:11px;font-weight:400;line-height:1.6}
-    .asia-map-arrow{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;flex-shrink:0;width:36px;height:36px;color:#4f46e5;background:#fff;border-radius:50%;font-size:13px;box-shadow:0 3px 10px rgba(0,0,0,.08);transition:transform .22s ease,background .22s ease}
-    .asia-map-button:hover .asia-map-arrow{transform:translateX(3px);background:#eef2ff}
-    @media(max-width:380px){.asia-map-wrapper{margin:15px auto}.asia-map-button{gap:10px;min-height:94px;padding:12px;border-radius:17px}.asia-map-icon{width:53px;height:53px;border-radius:14px}.asia-map-icon img{width:45px;height:45px}.asia-map-eyebrow{font-size:8px;letter-spacing:1px}.asia-map-text h3{font-size:14px}.asia-map-text p{font-size:10px;line-height:1.45}.asia-map-arrow{width:29px;height:29px;font-size:11px}}
-    @media(prefers-reduced-motion:reduce){.asia-map-button,.asia-map-arrow{transition:none}.asia-map-button:hover{transform:none}}
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Subtle ambient background pattern for depth */
+    body {
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(99, 102, 241, 0.08), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(124, 58, 237, 0.05), transparent 60%);
+      background-attachment: fixed;
+    }
+    .dark body {
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(99, 102, 241, 0.14), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(124, 58, 237, 0.08), transparent 60%);
+    }
+
+    /* Safe-area spacing utilities */
+    .safe-pb {
+      padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+    }
+    .main-safe-pb {
+      padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
+    }
+
+    /* Refined Bottom Navigation active indicator */
+    .bottom-nav-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 52px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      color: #64748b;
+      transition: color 0.18s ease, background-color 0.18s ease, transform 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .dark .bottom-nav-item {
+      color: #94a3b8;
+    }
+    .bottom-nav-item:hover {
+      color: #4f46e5;
+      background-color: rgba(79, 70, 229, 0.06);
+    }
+    .dark .bottom-nav-item:hover {
+      color: #a5b4fc;
+      background-color: rgba(129, 140, 248, 0.1);
+    }
+    .bottom-nav-item:active {
+      transform: scale(0.95);
+    }
+    .bottom-nav-item:focus-visible {
+      outline: 2px solid #6366f1;
+      outline-offset: -2px;
+    }
+    .bottom-nav-item i {
+      font-size: 1.05rem;
+      line-height: 1;
+      transition: transform 0.18s ease;
+    }
+    .bottom-nav-item span {
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+    .bottom-nav-item-active {
+      color: #4f46e5 !important;
+      background-color: rgba(79, 70, 229, 0.09);
+    }
+    .dark .bottom-nav-item-active {
+      color: #a5b4fc !important;
+      background-color: rgba(129, 140, 248, 0.14);
+    }
+    .bottom-nav-item-active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 3px;
+      border-radius: 0 0 9999px 9999px;
+      background: linear-gradient(90deg, #4f46e5, #7c3aed);
+    }
+    .bottom-nav-item-active span {
+      font-weight: 600;
+    }
+    .bottom-nav-item-active i {
+      transform: translateY(-1px);
+    }
+
+    /* Unified Professional Modal Surface */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      animation: fadeIn 0.2s ease-out;
+    }
+    .modal-overlay.hidden {
+      display: none !important;
+    }
+    .modal-content {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.28);
+      animation: slideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .dark .modal-content {
+      background: #1e293b;
+      border-color: rgba(51, 65, 85, 0.9);
+      box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Custom subtle scrollbar for modal chapter lists */
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+
+    /* Polished Asia & Europe Map Card styles (injected into #app by app.js) */
+    .asia-map-wrapper {
+      width: 100%;
+      max-width: 720px;
+      margin: 18px auto;
+      padding: 0;
+    }
+    .asia-map-button {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      min-height: 106px;
+      padding: 18px 20px;
+      overflow: hidden;
+      color: #fff;
+      text-decoration: none;
+      background:
+        radial-gradient(circle at 96% 8%, rgba(255, 255, 255, 0.2), transparent 42%),
+        linear-gradient(125deg, #312e81 0%, #4f46e5 52%, #7c3aed 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
+      box-shadow: 0 12px 28px -8px rgba(79, 70, 229, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .asia-map-button::before {
+      content: "";
+      position: absolute;
+      top: -56px;
+      right: 48px;
+      width: 152px;
+      height: 152px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .asia-map-button::after {
+      content: "";
+      position: absolute;
+      bottom: -44px;
+      left: -28px;
+      width: 112px;
+      height: 112px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .asia-map-button:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 18px 34px -8px rgba(79, 70, 229, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .asia-map-button:active {
+      transform: scale(0.985);
+    }
+    .asia-map-button:focus-visible {
+      outline: 3px solid #a5b4fc;
+      outline-offset: 3px;
+    }
+    .asia-map-icon {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 66px;
+      height: 66px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      backdrop-filter: blur(6px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    .asia-map-icon img,
+    .asia-map-icon .europe-map-symbol {
+      display: block;
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+    }
+    .asia-map-text {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      min-width: 0;
+    }
+    .asia-map-eyebrow {
+      display: inline-block;
+      margin-bottom: 4px;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.13);
+      color: #e0e7ff;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+    .asia-map-text h3 {
+      margin: 0;
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .asia-map-text p {
+      margin: 4px 0 0;
+      color: #e0e7ff;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.48;
+      opacity: 0.92;
+    }
+    .asia-map-arrow {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      color: #4f46e5;
+      background: #ffffff;
+      border-radius: 50%;
+      font-size: 13px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      transition: transform 0.22s ease, background-color 0.22s ease;
+    }
+    .asia-map-button:hover .asia-map-arrow {
+      transform: translateX(3px);
+      background: #eef2ff;
+    }
+
+    @media (max-width: 420px) {
+      .asia-map-wrapper { margin: 14px auto; }
+      .asia-map-button { gap: 12px; min-height: 94px; padding: 14px; border-radius: 17px; }
+      .asia-map-icon { width: 54px; height: 54px; border-radius: 14px; }
+      .asia-map-icon img,
+      .asia-map-icon .europe-map-symbol { width: 44px; height: 44px; }
+      .asia-map-eyebrow { font-size: 8px; padding: 1.5px 6px; letter-spacing: 0.08em; }
+      .asia-map-text h3 { font-size: 15px; }
+      .asia-map-text p { font-size: 11px; line-height: 1.42; }
+      .asia-map-arrow { width: 30px; height: 30px; font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .asia-map-button, .asia-map-arrow, .bottom-nav-item { transition: none; }
+      .asia-map-button:hover { transform: none; }
+      .modal-overlay, .modal-content { animation: none; }
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 font-['Inter']">
+<body class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans">
 
-  <!-- Name Modal -->
-  <div id="nameModal" class="modal-overlay hidden">
+  <!-- Name Welcome Modal -->
+  <div id="nameModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="nameModalHeading">
     <div class="modal-content">
-      <div class="mb-4 text-center">
-        <i class="fas fa-user-circle text-5xl text-indigo-600 mb-2"></i>
-        <h2 class="text-xl font-bold text-gray-800 dark:text-white">Welcome to NAV Education</h2>
-        <p class="text-gray-500 dark:text-gray-400 mt-1 text-sm">Please enter your name to get started</p>
+      <div class="mb-5 text-center">
+        <div class="mx-auto mb-3.5 w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-50 to-purple-100 dark:from-indigo-500/20 dark:to-purple-500/20 border border-indigo-100 dark:border-indigo-400/25 flex items-center justify-center shadow-sm">
+          <i class="fas fa-user-graduate text-3xl text-indigo-600 dark:text-indigo-300"></i>
+        </div>
+        <h2 id="nameModalHeading" class="font-display text-xl font-bold tracking-tight text-slate-900 dark:text-white">Welcome to NAV Education</h2>
+        <p class="text-slate-500 dark:text-slate-400 mt-1.5 text-sm leading-relaxed">Enter your name to personalize your study space and progress tracking.</p>
       </div>
-      <input id="nameInput" type="text" placeholder="Enter your full name" maxlength="50" class="w-full p-3 border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 rounded-lg text-gray-800 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none mb-3 text-sm">
-      <button id="saveNameBtn" class="w-full py-3 bg-indigo-600 text-white rounded-lg font-medium text-sm active:scale-[0.98] transition">Save &amp; Continue</button>
+      <div class="relative mb-3.5">
+        <i class="fas fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+        <input id="nameInput" type="text" placeholder="Enter your full name" maxlength="50" autocomplete="name"
+          class="w-full pl-9 pr-3.5 py-3 border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/70 rounded-xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-700 focus:ring-2 focus:ring-indigo-500/35 focus:border-indigo-500 outline-none transition text-sm">
+      </div>
+      <button id="saveNameBtn" type="button"
+        class="w-full py-3 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white rounded-xl font-semibold text-sm shadow-card-elevated active:scale-[0.98] transition flex items-center justify-center gap-2">
+        <span>Save &amp; Continue</span>
+        <i class="fas fa-arrow-right text-xs"></i>
+      </button>
     </div>
   </div>
 
   <!-- Exit Confirmation Modal -->
-  <div id="exitModal" class="modal-overlay hidden">
+  <div id="exitModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="exitModalHeading">
     <div class="modal-content text-center">
-      <i class="fas fa-sign-out-alt text-4xl text-red-500 mb-3"></i>
-      <h3 class="text-lg font-bold text-gray-800 dark:text-white">Exit App?</h3>
-      <p class="text-gray-500 dark:text-gray-400 text-sm mb-4">Are you sure you want to exit NAV Education?</p>
-      <div class="flex gap-3">
-        <button id="cancelExitBtn" class="flex-1 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium">Cancel</button>
-        <button id="confirmExitBtn" class="flex-1 py-2 rounded-lg bg-red-600 text-white text-sm font-medium">Exit</button>
+      <div class="mx-auto mb-3.5 w-14 h-14 rounded-2xl bg-red-50 dark:bg-red-500/15 border border-red-100 dark:border-red-500/25 flex items-center justify-center">
+        <i class="fas fa-sign-out-alt text-2xl text-red-500"></i>
+      </div>
+      <h3 id="exitModalHeading" class="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white">Exit App?</h3>
+      <p class="text-slate-500 dark:text-slate-400 text-sm mt-1 mb-5 leading-relaxed">Are you sure you want to exit NAV Education?</p>
+      <div class="grid grid-cols-2 gap-3">
+        <button id="cancelExitBtn" type="button"
+          class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-sm font-semibold transition active:scale-[0.98]">
+          Cancel
+        </button>
+        <button id="confirmExitBtn" type="button"
+          class="py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold shadow-sm transition active:scale-[0.98]">
+          Exit
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- App Shell -->
-  <div id="offlineIndicator" class="hidden items-center justify-center py-1 bg-amber-400 text-amber-900 text-xs font-medium"><i class="fas fa-wifi-slash mr-1"></i> Offline mode</div>
+  <!-- Offline Status Strip -->
+  <div id="offlineIndicator" class="hidden sticky top-0 z-40 items-center justify-center gap-1.5 py-1.5 px-3 bg-amber-400 text-amber-950 text-xs font-semibold tracking-tight shadow-sm">
+    <i class="fas fa-wifi-slash text-[11px]"></i>
+    <span>Offline mode &mdash; showing saved resources</span>
+  </div>
 
-  <header class="sticky top-0 z-30 bg-gradient-to-r from-indigo-600 to-purple-600 shadow-lg">
-    <div class="flex items-center justify-between px-4 py-2">
-      <div class="flex items-center gap-2">
-        <div id="topBarLogoProfile" class="w-9 h-9 rounded-full overflow-hidden bg-white/20 flex items-center justify-center"><i class="fas fa-user text-white text-sm"></i></div>
-        <div><div class="text-xs text-indigo-100">NAV Education</div><div id="topBarStudentName" class="text-white text-sm font-semibold hidden"></div></div>
+  <!-- Sticky Top App Header -->
+  <header class="sticky top-0 z-30 bg-gradient-to-r from-indigo-600 via-indigo-600 to-violet-600/95 backdrop-blur-md border-b border-white/15 shadow-md">
+    <div class="w-full max-w-3xl mx-auto flex items-center justify-between gap-3 px-4 sm:px-6 h-14">
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="topBarLogoProfile" class="w-9 h-9 rounded-full overflow-hidden bg-white/20 ring-2 ring-white/30 flex items-center justify-center shrink-0 shadow-sm">
+          <i class="fas fa-user text-white text-sm"></i>
+        </div>
+        <div class="min-w-0 leading-tight">
+          <div class="font-display text-[13px] font-bold tracking-tight text-white truncate">NAV Education</div>
+          <div id="topBarStudentName" class="text-[11px] font-medium text-indigo-100/95 truncate hidden"></div>
+        </div>
       </div>
-      <div class="flex items-center gap-2"><button id="themeToggle" aria-label="Toggle theme" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white"><i class="fas fa-moon text-sm"></i></button></div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="themeToggle" type="button" aria-label="Toggle theme"
+          class="w-9 h-9 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 flex items-center justify-center text-white transition active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2">
+          <i class="fas fa-moon text-sm"></i>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="flex-1 overflow-y-auto pb-20 px-3 pt-3">
-    <div id="app" class="min-h-[60vh]"><!-- All views are rendered here by JS --></div>
+  <!-- Main Workspace -->
+  <main class="flex-1 w-full overflow-y-auto main-safe-pb">
+    <div class="w-full max-w-3xl mx-auto px-4 sm:px-6 pt-5 sm:pt-6">
+      <div id="app" class="min-h-[62vh] animate-fade-in"><!-- All views are rendered here by JS --></div>
 
-    <!-- Asia and Europe map cards are rendered inside #app by app.js on the Home screen. -->
+      <!-- Asia and Europe map cards are rendered inside #app by app.js on the Home screen. -->
 
-    <!-- Advertisement -->
-    <div class="mt-4 flex justify-center">
-      <div class="bg-white dark:bg-slate-800 rounded-xl p-2 shadow-sm">
-        <script>
-          var atOptions = {'key':'8802a10af5ec355de0973bd17daf3191','format':'iframe','height':250,'width':300,'params':{}};
-        </script>
-        <script src="https://www.highperformanceformat.com/8802a10af5ec355de0973bd17daf3191/invoke.js"></script>
-      </div>
+      <!-- Advertisement Container -->
+      <section aria-label="Sponsored content" class="mt-8 mb-2 flex justify-center">
+        <div class="w-full max-w-[332px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3 shadow-card-soft flex flex-col items-center">
+          <span class="text-[9px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500 mb-2">Sponsored</span>
+          <div class="overflow-hidden rounded-lg flex items-center justify-center min-h-[250px] w-[300px] max-w-full bg-slate-50 dark:bg-slate-800/50">
+            <script>
+              var atOptions = {'key':'8802a10af5ec355de0973bd17daf3191','format':'iframe','height':250,'width':300,'params':{}};
+            </script>
+            <script src="https://www.highperformanceformat.com/8802a10af5ec355de0973bd17daf3191/invoke.js"></script>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
-  <!-- Bottom Navigation -->
-  <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-gray-700 grid grid-cols-5 py-1" aria-label="Main navigation">
-    <button class="bottom-nav-item bottom-nav-item-active flex flex-col items-center justify-center py-1 text-gray-500 dark:text-gray-400" data-screen="subjectSelection"><i class="fas fa-home text-xl"></i><span class="text-[10px] mt-0.5">Home</span></button>
-    <button class="bottom-nav-item flex flex-col items-center justify-center py-1 text-gray-500 dark:text-gray-400" data-screen="chapterList"><i class="fas fa-book-open text-xl"></i><span class="text-[10px] mt-0.5">Chapters</span></button>
-    <button class="bottom-nav-item flex flex-col items-center justify-center py-1 text-gray-500 dark:text-gray-400" data-screen="performanceView"><i class="fas fa-chart-line text-xl"></i><span class="text-[10px] mt-0.5">Stats</span></button>
-    <button class="bottom-nav-item flex flex-col items-center justify-center py-1 text-gray-500 dark:text-gray-400" data-screen="achievementsView"><i class="fas fa-trophy text-xl"></i><span class="text-[10px] mt-0.5">Badges</span></button>
-    <button class="bottom-nav-item flex flex-col items-center justify-center py-1 text-gray-500 dark:text-gray-400" data-screen="profileView"><i class="fas fa-user text-xl"></i><span class="text-[10px] mt-0.5">Profile</span></button>
+  <!-- Docked Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white/92 dark:bg-slate-900/92 backdrop-blur-xl border-t border-slate-200/85 dark:border-slate-800/90 shadow-nav-top safe-pb" aria-label="Main navigation">
+    <div class="w-full max-w-3xl mx-auto grid grid-cols-5 gap-1 px-2 sm:px-4 pt-1">
+      <button type="button" class="bottom-nav-item bottom-nav-item-active" data-screen="subjectSelection">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-screen="chapterList">
+        <i class="fas fa-book-open"></i>
+        <span>Chapters</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-screen="performanceView">
+        <i class="fas fa-chart-line"></i>
+        <span>Stats</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-screen="achievementsView">
+        <i class="fas fa-trophy"></i>
+        <span>Badges</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-screen="profileView">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </div>
   </nav>
 
   <!-- Image Cropper Modal -->
-  <div id="imageCropperModal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50 backdrop-blur-sm">
-    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden">
-      <div class="bg-gradient-to-r from-indigo-500 to-purple-600 px-6 py-4"><h3 class="text-xl font-bold text-white flex items-center"><i class="fas fa-crop-alt mr-3"></i>Adjust Profile Photo</h3><p class="text-indigo-100 text-sm mt-1">Drag and zoom to position your photo perfectly</p></div>
-      <div class="p-6">
-        <div class="mb-6 flex justify-center"><canvas id="cropPreview" width="300" height="300" class="rounded-full shadow-lg border-4 border-gray-200 dark:border-gray-600" style="cursor:grab"></canvas></div>
-        <div class="mb-6">
-          <div class="flex items-center justify-between mb-2"><label class="text-sm font-medium text-gray-700 dark:text-gray-300"><i class="fas fa-search-plus mr-2 text-indigo-500"></i>Zoom Level</label><span id="zoomValue" class="text-sm font-bold text-indigo-600">100%</span></div>
-          <div class="flex items-center gap-3"><i class="fas fa-search-minus text-gray-400"></i><input type="range" id="zoomSlider" min="0.5" max="3" step="0.1" value="1" oninput="updateCropperZoom(this.value)" class="flex-1 h-2 bg-gray-200 rounded-lg cursor-pointer dark:bg-gray-700"><i class="fas fa-search-plus text-gray-600 dark:text-gray-300"></i></div>
+  <div id="imageCropperModal" class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="cropperTitle">
+    <div class="bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/80 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-slide-up">
+      <div class="bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-4">
+        <h3 id="cropperTitle" class="font-display text-lg font-bold text-white flex items-center gap-2.5">
+          <i class="fas fa-crop-alt text-indigo-100"></i>
+          <span>Adjust Profile Photo</span>
+        </h3>
+        <p class="text-indigo-100/90 text-xs mt-1">Drag and zoom to center your photo neatly inside the frame.</p>
+      </div>
+
+      <div class="p-5 sm:p-6">
+        <div class="mb-5 flex justify-center">
+          <canvas id="cropPreview" width="300" height="300"
+            class="w-[240px] h-[240px] sm:w-[270px] sm:h-[270px] rounded-full shadow-lg ring-4 ring-slate-100 dark:ring-slate-700 border border-slate-200 dark:border-slate-600"
+            style="cursor:grab"></canvas>
         </div>
-        <div class="flex gap-3">
-          <button onclick="resetCropper()" class="flex-1 py-3 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 rounded-lg font-medium text-sm transition"><i class="fas fa-undo mr-2"></i>Reset</button>
-          <button onclick="closeImageCropperModal()" class="flex-1 py-3 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 rounded-lg font-medium text-sm transition"><i class="fas fa-times mr-2"></i>Cancel</button>
-          <button onclick="applyCrop()" class="flex-1 py-3 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white rounded-lg font-medium text-sm shadow-lg transition"><i class="fas fa-check mr-2"></i>Apply</button>
+
+        <div class="mb-5 bg-slate-50 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-700/60 rounded-xl p-3.5">
+          <div class="flex items-center justify-between mb-2.5">
+            <label for="zoomSlider" class="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+              <i class="fas fa-search-plus text-indigo-500"></i>
+              <span>Zoom Level</span>
+            </label>
+            <span id="zoomValue" class="text-xs font-bold tabular-nums px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">100%</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fas fa-search-minus text-xs text-slate-400"></i>
+            <input type="range" id="zoomSlider" min="0.5" max="3" step="0.1" value="1" oninput="updateCropperZoom(this.value)"
+              class="flex-1 h-2 bg-slate-200 dark:bg-slate-700 rounded-lg accent-indigo-600 cursor-pointer">
+            <i class="fas fa-search-plus text-xs text-slate-600 dark:text-slate-300"></i>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <button type="button" onclick="resetCropper()"
+            class="py-2.5 px-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 rounded-xl font-semibold text-xs sm:text-sm transition active:scale-[0.98] flex items-center justify-center gap-1.5">
+            <i class="fas fa-undo text-xs"></i><span>Reset</span>
+          </button>
+          <button type="button" onclick="closeImageCropperModal()"
+            class="py-2.5 px-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 rounded-xl font-semibold text-xs sm:text-sm transition active:scale-[0.98] flex items-center justify-center gap-1.5">
+            <i class="fas fa-times text-xs"></i><span>Cancel</span>
+          </button>
+          <button type="button" onclick="applyCrop()"
+            class="py-2.5 px-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white rounded-xl font-semibold text-xs sm:text-sm shadow-md transition active:scale-[0.98] flex items-center justify-center gap-1.5">
+            <i class="fas fa-check text-xs"></i><span>Apply</span>
+          </button>
         </div>
       </div>
     </div>
@@ -158,18 +547,44 @@
 
   <input type="file" id="profilePhotoInput" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
 
-  <!-- Premium Subject Selection Modal -->
-  <div id="premiumSubjectModal" class="premium-modal-overlay hidden">
-    <div class="premium-modal-content">
-      <div class="premium-modal-header"><div class="premium-modal-title"><i id="premiumModalIcon" class="fas fa-chart-line"></i><span id="premiumModalTitle">Select Subject &amp; Chapter</span></div></div>
-      <div class="premium-modal-body">
-        <div id="premiumModalStep1"><p class="premium-modal-subtitle">Please select a subject to view your <span id="modalFeatureName">performance</span> statistics</p><div class="premium-select-grid" id="subjectSelectionGrid"></div></div>
-        <div id="premiumModalStep2" class="hidden">
-          <div class="flex items-center justify-between mb-4"><div><h3 class="text-lg font-semibold text-white">Select Chapter</h3><p class="text-sm text-gray-400" id="selectedSubjectText"></p></div><button onclick="goBackToSubjectSelection()" class="premium-btn premium-btn-secondary text-sm"><i class="fas fa-arrow-left mr-1"></i>Change Subject</button></div>
-          <div class="premium-chapter-list" id="chapterSelectionList"></div>
+  <!-- Premium Subject & Chapter Selection Modal -->
+  <div id="premiumSubjectModal" class="premium-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="premiumModalTitle">
+    <div class="premium-modal-content overflow-hidden">
+      <div class="premium-modal-header px-5 py-4">
+        <div class="premium-modal-title flex items-center gap-2.5 font-display">
+          <i id="premiumModalIcon" class="fas fa-chart-line"></i>
+          <span id="premiumModalTitle">Select Subject &amp; Chapter</span>
         </div>
       </div>
-      <div class="premium-modal-footer"><button onclick="closePremiumModal()" class="premium-btn premium-btn-secondary">Cancel</button><button id="premiumModalContinueBtn" onclick="proceedToFeature()" class="premium-btn premium-btn-primary" disabled><i class="fas fa-arrow-right mr-1"></i>Continue</button></div>
+
+      <div class="premium-modal-body px-5 py-4 custom-scroll">
+        <div id="premiumModalStep1">
+          <p class="premium-modal-subtitle text-sm leading-relaxed mb-4">Please select a subject to view your <span id="modalFeatureName" class="font-semibold">performance</span> statistics</p>
+          <div class="premium-select-grid" id="subjectSelectionGrid"></div>
+        </div>
+
+        <div id="premiumModalStep2" class="hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="min-w-0">
+              <h3 class="font-display text-base sm:text-lg font-semibold text-white leading-tight">Select Chapter</h3>
+              <p class="text-xs sm:text-sm text-gray-400 mt-0.5 truncate" id="selectedSubjectText"></p>
+            </div>
+            <button type="button" onclick="goBackToSubjectSelection()" class="premium-btn premium-btn-secondary text-xs sm:text-sm shrink-0 flex items-center gap-1.5">
+              <i class="fas fa-arrow-left text-xs"></i>
+              <span>Change Subject</span>
+            </button>
+          </div>
+          <div class="premium-chapter-list custom-scroll" id="chapterSelectionList"></div>
+        </div>
+      </div>
+
+      <div class="premium-modal-footer px-5 py-3.5 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closePremiumModal()" class="premium-btn premium-btn-secondary">Cancel</button>
+        <button type="button" id="premiumModalContinueBtn" onclick="proceedToFeature()" class="premium-btn premium-btn-primary inline-flex items-center gap-1.5" disabled>
+          <span>Continue</span>
+          <i class="fas fa-arrow-right text-xs"></i>
+        </button>
+      </div>
     </div>
   </div>
 
